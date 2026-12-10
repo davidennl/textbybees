@@ -327,11 +327,6 @@ figcaption {
   background-image: none;
 }
 
-.scroll-strip {
-  height: clamp(120px, 16vw, 220px);
-  background: url("../images/background-bees.jpg") 100% 45% / 140% auto no-repeat;
-}
-
 @supports (animation-timeline: scroll()) {
   .scroll-strip {
     animation: strip-pan linear both;
@@ -361,6 +356,7 @@ figcaption {
   grid-template-columns: minmax(0, 1fr) minmax(0, var(--measure)) minmax(0, 0.4fr);
   gap: var(--gap);
   padding: calc(var(--gap) * 1.5) var(--gap);
+  justify-items: right;
 }
 
 .about-grid figure {
@@ -368,7 +364,7 @@ figcaption {
 }
 
 .about-grid figure img {
-  width: 100%;
+  width: 75%;
   border: var(--line);
 }
 
