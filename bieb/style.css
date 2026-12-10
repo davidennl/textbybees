@@ -1,0 +1,163 @@
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: "Helvetica", "URW Bookman L", "serif";
+  line-height: 1.5;
+  color: #222;
+}
+
+input,
+select,
+button {
+  font: inherit;
+}
+
+.site-header,
+main,
+.site-footer {
+  width: min(100% - 2rem, 70rem);
+  margin-inline: auto;
+}
+
+.site-header {
+  display: flex;
+  align-items: center;
+  gap: clamp(1rem, 4vw, 3rem);
+  padding-block: clamp(1.5rem, 5vw, 3rem);
+}
+
+.intro {
+  flex: 1;
+  min-width: 0;
+}
+
+.logo {
+  width: clamp(100px, 100%, 500px);
+  height: auto;
+  flex-shrink: 0;
+}
+
+h1 {
+  font-size: clamp(1.75rem, 1rem + 3.5vw, 3.25rem);
+  line-height: 1.1;
+  margin: 0 0 0.5em;
+  font-family: "Gill Sans", Verdana;
+  overflow-wrap: break-word;
+  hyphens: auto;
+}
+
+.intro p {
+  max-width: 60ch;
+  margin: 0 0 0.75rem;
+}
+
+
+.filters {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  gap: 1rem 1.5rem;
+  margin-block: 0 1.5rem;
+}
+
+.field {
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+}
+
+.field--grow {
+  flex: 1 1 16rem;
+}
+
+.field--inline {
+  flex-direction: row;
+  align-items: center;
+  gap: 0.5rem;
+  padding-bottom: 0.5rem;
+}
+
+input[type="search"],
+select {
+  padding: 0.5rem 0.6rem;
+  border: 1px solid #bbb;
+  border-radius: 4px;
+}
+
+input[type="search"] {
+  width: 100%;
+}
+
+.table-wrap {
+  overflow: auto;
+  max-height: 70vh;
+  border: 1px solid #ddd;
+  border-radius: 6px;
+}
+
+.table-wrap:focus-visible {
+  outline: 2px solid #1a5fb4;
+  outline-offset: 2px;
+}
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+th,
+td {
+  padding: 0.5rem 0.75rem;
+  border-bottom: 1px solid #ddd;
+  text-align: left;
+  vertical-align: top;
+}
+
+thead th {
+  position: sticky;
+  top: 0;
+  z-index: 1;
+  background: #f4f4f2;
+  white-space: nowrap;
+}
+
+td:nth-child(5),
+td:nth-child(6) {
+  white-space: nowrap;
+}
+
+.status--available {
+  color: green;
+}
+
+.status--on-loan {
+  color: #b35900;
+}
+
+.site-footer {
+  padding-block: 2rem;
+  color: #666;
+  font-size: 0.875rem;
+}
+
+#message {
+  text-align: center;
+}
+
+@media (max-width: 40rem) {
+  .site-header {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .logo {
+    order: -1;
+    width: 20rem;
+    align-self: center;
+  }
+}

@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>AVBB Collectie</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <header class="site-header">
+    <div class="intro">
+      <h1>Museumbibliotheek</h1>
+      <p>Hieronder vind je een overzicht van de boekencollectie van de AVBB. De leentermijn is gebruikelijk één maand, maar langer lenen kan in overleg met de bibliothecaris.</p>
+      <p>Vraag, opmerking, of een boek voor de collectie? Stuur David een mail via de link onderaan de pagina.</p>
+    </div>
+    <img class="logo" src="logo.png" alt="Logo van de AVBB">
+  </header>
+
+  <main>
+    <div class="filters" role="search">
+      <div class="field field--grow">
+        <label for="search">Zoeken</label>
+        <input type="search" id="search" placeholder="Titel, auteur, nummer of ISBN">
+      </div>
+
+      <div class="field">
+        <label for="categorie">Categorie</label>
+        <select id="categorie">
+          <option value="">Alle categorieën</option>
+        </select>
+      </div>
+
+      <div class="field field--inline">
+        <input type="checkbox" id="available-only">
+        <label for="available-only">Alleen aanwezig</label>
+      </div>
+    </div>
+
+    <p id="message">Catalogus wordt geladen…</p>
+
+    <div class="table-wrap" tabindex="0" role="region" aria-label="Boekencatalogus">
+      <table id="catalogue" hidden>
+        <thead>
+          <tr>
+            <th>Categorie</th>
+            <th>Nummer</th>
+            <th>Titel</th>
+            <th>Auteur</th>
+            <th>ISBN</th>
+            <th>Jaar</th>
+            <th>Status</th>
+            <th></th>
+          </tr>
+        </thead>
+        <tbody></tbody>
+      </table>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <p>Vragen? Mail de bibliothecaris via <a id="footer-email" href="#"></a></p>
+  </footer>
+
+  <script src="app.js"></script>
+</body>
+</html>
