@@ -23,15 +23,11 @@
     font-style: normal;
 }
 
-*{
-  color: white;
-  margin: 10px;
-}
 body {
-  background-image: url("../images/background-bees.jpg");
+  background-image: url("../images/background.jpg");
   background-repeat: no-repeat;
   background-attachment: fixed;
-  min-height: 100%;
+  min-height: 100vh;
   align-items: center;
   font-family: 'Domine', 'Franklin Gothic Medium', 'Arial Narrow', Arial, sans-serif; 
   display: flex;
@@ -52,39 +48,42 @@ body {
 .profile-box {
     display: flex;
     flex-direction: column;
-    border:  solid 8px white;
-    width: 450px;
-    height: fit-content;
-    align-items: center;
+    border:  solid 5px midnightblue;
+    width: 400px;
+    align-content: center;
     justify-content: center;
-    background-color: midnightblue;
-    margin: 0;
-    padding-top: 10px;
+    background-color: white;
+    margin: 2% 0;
 }
 
 h1 {
-    font-size: 70px;
-    font-family: "Bodoni";
-    width: 80%;
-    padding: 10px;
-    border: white dashed 2px;
+    font-family: "Domine-Bold";
+    font-size: 60px;
+    margin: 10px 10px;
+    margin: 4% 4% -2% 4%;
     text-align: center;
+}
+
+.divider {
+    display: flex;
+    flex-direction: column;
+    gap: 0;
 }
 
 p {
     font-family: anheim;
     max-width: 90%;
+    margin: 8%;
     text-align: justify;
 }
 
 .profile {
     align-items: center;
     justify-content: center;
-    width: 40%;
     height: auto;
-    overflow-y: hidden;
-    padding: 2%;
-    border: dashed 2px white;
+    width: 80%;
+    margin: 0 8% 8% 8%;
+    border: dotted 2px midnightblue;
     border-radius: 15px;
 }
 
@@ -96,28 +95,27 @@ p {
     align-items: center;
 }
 
+
 .caption {
+	margin-top: -5px;
 	font-size: 12px;
-  height: 400px;
 	text-align: justify;
 }
 
 .terug-wrapper {
   position: absolute;
-  margin: 0;
   height: 58px;
   width: 84px;
   left: 35px;
   top: 35px;
   z-index: 6;
-  background: midnightblue;
+  background: white;
   border-radius: 10px;
-  border: solid white 5px;
+  border: dashed #dca 1px;
 }
 
 .terug, .terug-hover {
     position: absolute;
-    margin: 0;
     left: 10%;
     top: -35%;
     height: 100px;
@@ -125,7 +123,6 @@ p {
 }
 
 .terug img, .terug-hover img {
-    margin: 0;
     height: 100px;
     width: auto;
 }
@@ -135,7 +132,7 @@ p {
 }
 
 .terug-wrapper:hover {
-    border: dashed white 5px;
+    border: dashed black 1px;
 
 }
 
@@ -150,47 +147,30 @@ p {
 }
 
 @media (max-width: 768px) {
-
-  .terug-wrapper {
-    display: none;
+  .divider, .profile {
+    flex-direction: column;
+    align-items: center;
+    justify-items: center;
   }
-
 
   body {
     background-size: auto;
-    background-color: midnightblue;
-    background-image: none;
   }
 
   .profile-box {
+    height: auto;
     display: flex;
     box-sizing: border-box;
-    align-items: center;
-    justify-content: center;
-    min-width: 100vw;
-    min-height: 100vh;
-    border: none;
   }
 
   .profile {
-    width: 70%;
+    width: 80%;
     height: auto;
-    margin: 0 8%;
-    flex-direction: column;
-    align-items: center;
-    justify-content: center;
-  }
-
-  h1 {
-    margin-top: 20px;
-    text-align: center;
-    font-size: 50px;
-    max-width: 70%;
-    border: white dashed 2px;
+    margin: 0 8% 8% 8%;
   }
 
   p {
-    margin: 0 9%;
+    margin: 9%;
     width: auto;    
   }
 }

@@ -11,7 +11,7 @@ body {
     align-items: center;
 
     font-family: sans-serif;
-    background-image: url("../images/background.jpg");
+    background-image: url("../images/background-book.jpg");
     background-repeat: no-repeat;
     background-size: cover;
 }
@@ -126,7 +126,7 @@ i {
   z-index: 6;
   background: white;
   border-radius: 10px;
-  border: dashed white 1px;
+  border: dashed #dca 1px;
 }
 
 .terug, .terug-hover {
@@ -184,7 +184,7 @@ i {
     left: 0;
     width: 100vw;
     height: 100vh;
-    background-color: midnightblue;
+    background-color: rgba(255, 255, 255, 1);
     z-index: 9999;
     justify-content: center;
     align-items: center;
