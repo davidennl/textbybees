@@ -437,7 +437,7 @@ a {
 
 .progress {
   height: 3px;
-  background: var(--ink);
+  background: var(--honey-light);
   transform-origin: left;
   transform: scaleX(var(--progress, 0));
   transition: transform 0.5s;
