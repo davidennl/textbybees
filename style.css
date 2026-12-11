@@ -289,16 +289,21 @@ a {
   font-size: 17px;
 }
 
-/* Every card in a row stretches to the tallest one; the label fills the extra space */
+/* Every card in a row stretches to the tallest one; the cover never shrinks, the label fills the extra space */
+.archive li {
+  display: flex;
+}
+
 .archive a {
+  flex: 1;
   display: flex;
   flex-direction: column;
-  height: 100%;
   border: 1.5px solid var(--line);
   text-decoration: none;
 }
 
 .archive img {
+  flex: none;
   width: 100%;
   aspect-ratio: 4 / 5;
   object-fit: cover;
