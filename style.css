@@ -1,30 +1,50 @@
 /* Basics */
 
 @font-face {
-  font-family: "Domine";
-  src: url("fonts/Domine-Regular.woff2") format("woff2");
-  font-weight: 400;
+  font-family: "EB Garamond";
+  src: url("fonts/EBGaramond-Regular.woff2") format("woff2");
+  font-weight: 400 800;
+  font-style: normal;
   font-display: swap;
 }
 
 @font-face {
-  font-family: "Domine";
-  src: url("fonts/Domine-Bold.woff2") format("woff2");
-  font-weight: 700;
+  font-family: "EB Garamond";
+  src: url("fonts/EBGaramond-Italic.woff2") format("woff2");
+  font-weight: 400 800;
+  font-style: italic;
   font-display: swap;
 }
 
 @font-face {
-  font-family: "Inter";
-  src: url("fonts/Inter-Medium.woff2") format("woff2");
+  font-family: "IBM Plex Mono";
+  src: url("fonts/IBMPlexMono-Medium.woff2") format("woff2");
   font-weight: 500;
+  font-style: normal;
   font-display: swap;
 }
 
 @font-face {
-  font-family: "Anton";
-  src: url("fonts/Anton-Regular.woff2") format("woff2");
+  font-family: "IBM Plex Mono";
+  src: url("fonts/IBMPlexMono-MediumItalic.woff2") format("woff2");
+  font-weight: 500;
+  font-style: italic;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Instrument Serif";
+  src: url("fonts/InstrumentSerif-Regular.woff2") format("woff2");
   font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Instrument Serif";
+  src: url("fonts/InstrumentSerif-Italic.woff2") format("woff2");
+  font-weight: 400;
+  font-style: italic;
   font-display: swap;
 }
 
@@ -50,8 +70,8 @@ body {
   padding: 20px;
   background: var(--paper);
   color: var(--ink);
-  font-family: "Domine", Georgia, serif;
-  font-size: 17px;
+  font-family: "EB Garamond", Garamond, Georgia, serif;
+  font-size: 19px;
   line-height: 1.65;
 }
 
@@ -102,8 +122,8 @@ a {
 }
 
 .archive {
-  display: flex;
-  flex-wrap: wrap;
+  display: grid;
+  grid-template-columns: repeat(auto-fill, 200px);
   gap: 30px;
   margin: 0;
   padding: 50px 40px;
@@ -146,7 +166,7 @@ a {
   flex-wrap: wrap;
   gap: 8px 32px;
   padding: 12px 30px;
-  font-family: "Inter", Arial, sans-serif;
+  font-family: "IBM Plex Mono", Menlo, Consolas, monospace;
   font-size: 13px;
   font-weight: 500;
 }
@@ -182,7 +202,7 @@ a {
 
 .hives {
   padding: 24px 30px;
-  font-size: 15px;
+  font-size: 17px;
 }
 
 .hive-list {
@@ -248,14 +268,32 @@ a {
   background-image: url("images/terughover.png");
 }
 
-.portrait {
-  width: 75%;
-  border: 1.5px solid var(--line);
+/* The photo cell takes the text's height; the photo fills that height, aligned right */
+.portrait-cell {
+  position: relative;
+  justify-self: stretch;
 }
 
+.portrait {
+  position: absolute;
+  top: 0;
+  right: 0;
+  height: 100%;
+  width: auto;
+  max-width: 100%;
+  object-fit: cover;
+  border: 3px solid var(--ink);
+}
+
+.about .text {
+  font-size: 17px;
+}
+
+/* Every card in a row stretches to the tallest one; the label fills the extra space */
 .archive a {
-  display: block;
-  width: 200px;
+  display: flex;
+  flex-direction: column;
+  height: 100%;
   border: 1.5px solid var(--line);
   text-decoration: none;
 }
@@ -264,6 +302,10 @@ a {
   width: 100%;
   aspect-ratio: 4 / 5;
   object-fit: cover;
+}
+
+.archive .label {
+  flex: 1;
 }
 
 .archive a:hover .label {
@@ -406,13 +448,15 @@ a {
 h1,
 h2 {
   margin: 0;
+  font-family: "Instrument Serif", Georgia, serif;
+  font-weight: 400;
   line-height: 1.1;
 }
 
 .title {
   margin: 0;
   color: var(--card);
-  font-family: "Anton", Impact, sans-serif;
+  font-family: "Instrument Serif", Georgia, serif;
   font-weight: 400;
   font-size: min(calc(94cqw / var(--longest)), calc(96cqh / (var(--lines) * 0.92)));
   line-height: 0.92;
@@ -424,7 +468,7 @@ h2 {
 }
 
 .bar h1 {
-  font-size: 24px;
+  font-size: 34px;
 }
 
 p {
@@ -444,7 +488,7 @@ p:last-child {
   display: block;
   padding: 10px 14px;
   border-top: 1.5px solid var(--line);
-  font-family: "Inter", Arial, sans-serif;
+  font-family: "IBM Plex Mono", Menlo, Consolas, monospace;
   font-size: 13px;
   font-weight: 500;
 }
@@ -456,7 +500,7 @@ p:last-child {
 .note-mark {
   padding: 0 2px;
   color: var(--honey);
-  font-family: "Inter", Arial, sans-serif;
+  font-family: "IBM Plex Mono", Menlo, Consolas, monospace;
   font-size: 0.7em;
   font-weight: 500;
 }
@@ -472,7 +516,7 @@ p:last-child {
   color: var(--ink);
   border: 1.5px solid var(--line);
   border-top: 3px solid var(--honey);
-  font-family: "Inter", Arial, sans-serif;
+  font-family: "IBM Plex Mono", Menlo, Consolas, monospace;
   font-size: 13px;
   line-height: 1.45;
   font-style: normal;
@@ -505,7 +549,7 @@ p:last-child {
   }
 
   .hives {
-    font-size: 14px;
+    font-size: 16px;
   }
 }
 
@@ -577,7 +621,9 @@ p:last-child {
   }
 
   .portrait {
+    position: static;
     width: 100%;
+    height: auto;
   }
 
   .archive,
@@ -601,5 +647,86 @@ p:last-child {
   .booklet-next {
     width: 44px;
     height: 58px;
+  }
+}
+
+
+/* Accents: honey for interaction, navy bands with inverted text */
+
+:root {
+  --honey-light: #e9b949;
+  --honey-tint: #f6ecd6;
+}
+
+::selection {
+  background: var(--honey-tint);
+}
+
+a:hover {
+  color: var(--honey);
+}
+
+.nav a:hover,
+.nav a[aria-current] {
+  text-decoration-color: var(--honey);
+  text-decoration-thickness: 2px;
+}
+
+.archive a:hover,
+.hive-list a:hover {
+  border-color: var(--honey);
+}
+
+.archive a:hover .label {
+  background: var(--honey-tint);
+}
+
+/* The hive drawings use multiply, so they take on the colour of the tile behind them */
+.hive-list a {
+  transition: background-color 0.15s;
+}
+
+.hive-list a:hover,
+.hive-list a:focus-visible {
+  background: var(--honey-tint);
+}
+
+.hive-list a:hover img {
+  background: transparent;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hive-list a {
+    transition: none;
+  }
+}
+
+.bar {
+  background: var(--ink);
+  color: var(--card);
+}
+
+.back:hover {
+  border-color: var(--honey-light);
+}
+
+.bar a:hover {
+  color: var(--honey-light);
+}
+
+/* Back button: honey dashes, flashes honey on hover */
+.back {
+  border: none;
+  transition: background-color 0.15s;
+}
+
+.back:hover,
+.back:focus-visible {
+  background: var(--honey-light);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .back {
+    transition: none;
   }
 }

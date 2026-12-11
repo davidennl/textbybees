@@ -3,21 +3,32 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
+  <link rel="icon" href="../favicon.png" type="image/png">
+  <link rel="apple-touch-icon" href="../apple-touch-icon.png">
   <title>AVBB Collectie</title>
+  <link rel="stylesheet" href="../style.css">
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
-
-  <header class="site-header">
-    <div class="intro">
+  <div class="subpage library">
+    <nav class="nav">
+      <a href="../about_me/aboutme_nl.html">Wie ben ik?</a>
+      <a href="../archive/archive.html">Archief</a>
+      <a href="../bieb/index.html" aria-current="page">Bibliotheek</a>
+    </nav>
+    <div class="bar">
+      <a class="back" href="../index_nl.html" aria-label="Terug naar de homepagina"></a>
       <h1>Museumbibliotheek</h1>
-      <p>Hieronder vind je een overzicht van de boekencollectie van de AVBB. De leentermijn is gebruikelijk één maand, maar langer lenen kan in overleg met de bibliothecaris.</p>
-      <p>Vraag, opmerking, of een boek voor de collectie? Stuur David een mail via de link onderaan de pagina.</p>
     </div>
-    <img class="logo" src="logo.png" alt="Logo van de AVBB">
-  </header>
+    <header class="lib-header">
+      <div class="lib-intro">
+        <p>Hieronder vind je een overzicht van de boekencollectie van de AVBB. De leentermijn is gebruikelijk één maand, maar langer lenen kan in overleg met de bibliothecaris.</p>
+        <p>Vraag, opmerking, of een boek voor de collectie? Stuur David een mail via de link onderaan de pagina.</p>
+      </div>
+      <div class="lib-logo-cell"><img class="lib-logo" src="logo.png" alt="Logo van de AVBB"></div>
+    </header>
 
-  <main>
+  <main class="lib-main">
     <div class="filters" role="search">
       <div class="field field--grow">
         <label for="search">Zoeken</label>
@@ -58,9 +69,10 @@
     </div>
   </main>
 
-  <footer class="site-footer">
+  <footer class="lib-footer">
     <p>Vragen? Mail de bibliothecaris via <a id="footer-email" href="#"></a></p>
   </footer>
+  </div>
 
   <script src="app.js"></script>
 </body>

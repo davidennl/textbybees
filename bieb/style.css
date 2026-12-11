@@ -1,15 +1,4 @@
-*,
-*::before,
-*::after {
-  box-sizing: border-box;
-}
-
-body {
-  margin: 0;
-  font-family: "Helvetica", "URW Bookman L", "serif";
-  line-height: 1.5;
-  color: #222;
-}
+/* Library: builds on ../style.css (fonts, colours, nav, bar, subpage frame) */
 
 input,
 select,
@@ -17,58 +6,46 @@ button {
   font: inherit;
 }
 
-.site-header,
-main,
-.site-footer {
-  width: min(100% - 2rem, 70rem);
-  margin-inline: auto;
+.lib-header {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: 40px;
+  padding: 40px;
 }
 
-.site-header {
-  display: flex;
-  align-items: center;
-  gap: clamp(1rem, 4vw, 3rem);
-  padding-block: clamp(1.5rem, 5vw, 3rem);
-}
-
-.intro {
-  flex: 1;
-  min-width: 0;
-}
-
-.logo {
-  width: clamp(100px, 100%, 500px);
-  height: auto;
-  flex-shrink: 0;
-}
-
-h1 {
-  font-size: clamp(1.75rem, 1rem + 3.5vw, 3.25rem);
-  line-height: 1.1;
-  margin: 0 0 0.5em;
-  font-family: "Gill Sans", Verdana;
-  overflow-wrap: break-word;
-  hyphens: auto;
-}
-
-.intro p {
+.lib-intro {
   max-width: 60ch;
-  margin: 0 0 0.75rem;
 }
 
+/* The logo cell takes the intro text's height; the image fills it and sits in the middle */
+.lib-logo-cell {
+  position: relative;
+}
+
+.lib-logo {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+
+.lib-main {
+  padding: 30px 40px 40px;
+}
 
 .filters {
   display: flex;
   flex-wrap: wrap;
   align-items: flex-end;
-  gap: 1rem 1.5rem;
-  margin-block: 0 1.5rem;
+  gap: 16px 24px;
+  margin-bottom: 24px;
 }
 
 .field {
   display: flex;
   flex-direction: column;
-  gap: 0.25rem;
+  gap: 6px;
 }
 
 .field--grow {
@@ -76,32 +53,55 @@ h1 {
 }
 
 .field--inline {
+  flex-basis: 100%;
   flex-direction: row;
   align-items: center;
-  gap: 0.5rem;
-  padding-bottom: 0.5rem;
+  gap: 8px;
+  padding-bottom: 10px;
+}
+
+.field label {
+  font-family: "IBM Plex Mono", Menlo, Consolas, monospace;
+  font-size: 13px;
+  font-weight: 500;
 }
 
 input[type="search"],
 select {
-  padding: 0.5rem 0.6rem;
-  border: 1px solid #bbb;
-  border-radius: 4px;
+  min-height: 44px;
+  padding: 8px 12px;
+  background: var(--card);
+  color: var(--ink);
+  border: 1.5px solid var(--line);
+  border-radius: 0;
+  font-size: 17px;
 }
 
 input[type="search"] {
   width: 100%;
 }
 
+input[type="search"]:focus-visible,
+select:focus-visible,
+input[type="checkbox"]:focus-visible {
+  outline: 2px solid var(--honey);
+  outline-offset: 1px;
+}
+
+input[type="checkbox"] {
+  width: 18px;
+  height: 18px;
+  accent-color: var(--ink);
+}
+
 .table-wrap {
   overflow: auto;
   max-height: 70vh;
-  border: 1px solid #ddd;
-  border-radius: 6px;
+  border: 1.5px solid var(--line);
 }
 
 .table-wrap:focus-visible {
-  outline: 2px solid #1a5fb4;
+  outline: 2px solid var(--honey);
   outline-offset: 2px;
 }
 
@@ -112,8 +112,8 @@ table {
 
 th,
 td {
-  padding: 0.5rem 0.75rem;
-  border-bottom: 1px solid #ddd;
+  padding: 10px 14px;
+  border-bottom: 1.5px solid var(--line);
   text-align: left;
   vertical-align: top;
 }
@@ -122,42 +122,92 @@ thead th {
   position: sticky;
   top: 0;
   z-index: 1;
-  background: #f4f4f2;
+  background: var(--ink);
+  color: var(--card);
+  font-family: "IBM Plex Mono", Menlo, Consolas, monospace;
+  font-size: 13px;
+  font-weight: 500;
   white-space: nowrap;
 }
 
+tbody tr:hover {
+  background: #f3f4f7;
+}
+
+td:nth-child(2),
 td:nth-child(5),
 td:nth-child(6) {
+  font-family: "IBM Plex Mono", Menlo, Consolas, monospace;
+  font-size: 14px;
+  white-space: nowrap;
+}
+
+.status {
+  font-family: "IBM Plex Mono", Menlo, Consolas, monospace;
+  font-size: 13px;
+  font-weight: 500;
   white-space: nowrap;
 }
 
 .status--available {
-  color: green;
+  color: var(--ink);
 }
 
 .status--on-loan {
-  color: #b35900;
+  color: var(--honey);
 }
 
-.site-footer {
-  padding-block: 2rem;
-  color: #666;
-  font-size: 0.875rem;
+.request {
+  font-family: "IBM Plex Mono", Menlo, Consolas, monospace;
+  font-size: 13px;
+  font-weight: 500;
+  text-underline-offset: 4px;
+}
+
+.request:hover {
+  color: var(--honey);
 }
 
 #message {
   text-align: center;
 }
 
-@media (max-width: 40rem) {
-  .site-header {
-    flex-direction: column;
-    align-items: flex-start;
+.lib-footer {
+  padding: 20px 40px;
+  font-family: "IBM Plex Mono", Menlo, Consolas, monospace;
+  font-size: 13px;
+  font-weight: 500;
+}
+
+@media (max-width: 900px) {
+  .lib-header {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 24px;
+    padding: 30px 20px;
   }
 
-  .logo {
+  .lib-logo-cell {
     order: -1;
-    width: 20rem;
-    align-self: center;
   }
+
+  .lib-logo {
+    position: static;
+    width: 200px;
+    height: auto;
+    margin: 0 auto;
+  }
+
+  .lib-main,
+  .lib-footer {
+    padding-inline: 20px;
+  }
+}
+
+.lib-footer {
+  background: var(--ink);
+  color: var(--card);
+}
+
+.lib-footer a:hover {
+  color: var(--honey-light);
 }
