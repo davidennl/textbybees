@@ -90,9 +90,16 @@ a {
 
 .home {
   display: grid;
-  grid-template-columns: 5fr 8fr;
+  grid-template-columns: 7fr 13fr; /* left 35%, right 65% */
   gap: 20px;
   align-items: start;
+}
+
+/* Left column: the intro box with the archive text box below it */
+.main {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
 }
 
 .side {
@@ -102,7 +109,6 @@ a {
   flex-direction: column;
   gap: 20px;
   height: calc(100vh - 40px);
-  overflow-y: auto;
 }
 
 .subpage {
@@ -153,7 +159,8 @@ a {
 }
 
 .title-box {
-  flex: 1 0 34vh;
+  flex: none;
+  height: 30vh;
   display: flex;
   align-items: center;
   padding: 30px;
@@ -201,36 +208,8 @@ a {
 }
 
 .hives {
-  padding: 24px 30px;
+  padding: 40px;
   font-size: 17px;
-}
-
-.hive-list {
-  display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  gap: 20px;
-  margin: 20px 0 0;
-  padding: 0;
-  list-style: none;
-}
-
-.hive-list a {
-  display: block;
-  background: var(--card);
-  border: 1.5px solid var(--line);
-}
-
-.hive-list img {
-  width: 100%;
-  mix-blend-mode: multiply;
-  aspect-ratio: 2 / 1;
-  object-fit: contain;
-  padding: 6%;
-  transition: background-color 0.2s;
-}
-
-.hive-list a:hover img {
-  background: var(--line);
 }
 
 .bar {
@@ -320,6 +299,39 @@ a {
   display: grid;
   place-items: center;
   padding: 40px;
+}
+
+/* The booklet on the cover page fills the rest of the right column.
+   cqw and cqh mean "% of the booklet box's width and height". */
+.side .booklet-box {
+  position: relative;
+  min-height: 0;
+  padding: 50px 30px; /* same space above and below the booklet */
+  container-type: size;
+}
+
+/* Caption under the booklet on the cover page */
+.booklet-caption {
+  position: absolute; /* sits in the bottom padding, so the booklet stays centred */
+  bottom: 14px;
+  left: 0;
+  right: 0;
+  margin: 0;
+  font-family: "IBM Plex Mono", Menlo, Consolas, monospace;
+  font-size: 13px;
+  font-weight: 500;
+  text-align: center;
+}
+
+/* The cover booklet is smaller than on the archive pages, so the 3D "camera"
+   moves closer in proportion. That keeps the page turn looking the same. */
+.side .book {
+  perspective: calc(var(--page-width) * 4.6);
+}
+
+.side .booklet {
+  --page-width: min(calc((100cqw - 200px) / 2), calc(100cqh / var(--ratio)));
+  gap: 30px;
 }
 
 .booklet {
@@ -549,7 +561,7 @@ p:last-child {
 
 @media (max-height: 820px) and (min-width: 901px) {
   .title-box {
-    flex-basis: 24vh;
+    height: 24vh;
   }
 
   .hives {
@@ -569,7 +581,8 @@ p:last-child {
     gap: 0;
   }
 
-  .side {
+  .side,
+  .main {
     display: contents;
   }
 
@@ -612,6 +625,22 @@ p:last-child {
   .hives {
     order: 4;
     padding: 30px 20px;
+    border-width: 1.5px 0 0;
+  }
+
+  .side .booklet-box {
+    order: 5;
+    gap: 16px;
+    padding: 40px 10px;
+    container-type: normal;
+  }
+
+  .booklet-caption {
+    position: static;
+  }
+
+  .side .booklet {
+    --page-width: min(44vw, calc((100vh - 300px) / var(--ratio)));
   }
 
   .subpage {
@@ -654,6 +683,27 @@ p:last-child {
   }
 }
 
+/* Phones: one booklet page at a time (main.js adds the class "is-single") */
+
+@media (max-width: 600px) {
+  .booklet.is-single {
+    --page-width: min(80vw, calc((100svh - 160px) / var(--ratio)));
+  }
+
+  .is-single .booklet-stage {
+    width: var(--page-width);
+  }
+
+  .single-page {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    background: var(--card);
+    border-left: 3px solid var(--honey);
+    border-radius: var(--radius);
+  }
+}
+
 :root {
   --honey-light: #e9b949;
   --honey-tint: #f6ecd6;
@@ -673,32 +723,12 @@ a:hover {
   text-decoration-thickness: 2px;
 }
 
-.archive a:hover,
-.hive-list a:hover {
+.archive a:hover {
   border-color: var(--honey);
 }
 
 .archive a:hover .label {
   background: var(--honey-tint);
-}
-
-.hive-list a {
-  transition: background-color 0.15s;
-}
-
-.hive-list a:hover,
-.hive-list a:focus-visible {
-  background: var(--honey-tint);
-}
-
-.hive-list a:hover img {
-  background: transparent;
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .hive-list a {
-    transition: none;
-  }
 }
 
 .bar {
