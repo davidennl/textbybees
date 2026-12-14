@@ -1,5 +1,3 @@
-/* Library: builds on ../style.css (fonts, colours, nav, bar, subpage frame) */
-
 input,
 select,
 button {
@@ -17,7 +15,6 @@ button {
   max-width: 60ch;
 }
 
-/* The logo cell takes the intro text's height; the image fills it and sits in the middle */
 .lib-logo-cell {
   position: relative;
 }
@@ -190,9 +187,13 @@ td:nth-child(6) {
     order: -1;
   }
 
+  .lib-intro {
+    overflow-wrap: break-word;
+  }
+
   .lib-logo {
     position: static;
-    width: 200px;
+    width: 100%;
     height: auto;
     margin: 0 auto;
   }

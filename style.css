@@ -268,7 +268,6 @@ a {
   background-image: url("images/terughover.png");
 }
 
-/* The photo cell takes the text's height; the photo fills that height, aligned right */
 .portrait-cell {
   position: relative;
   justify-self: stretch;
@@ -289,7 +288,6 @@ a {
   font-size: 17px;
 }
 
-/* Every card in a row stretches to the tallest one; the cover never shrinks, the label fills the extra space */
 .archive li {
   display: flex;
 }
@@ -474,6 +472,7 @@ h2 {
 
 .bar h1 {
   font-size: 34px;
+  min-width: 0;
 }
 
 p {
@@ -655,9 +654,6 @@ p:last-child {
   }
 }
 
-
-/* Accents: honey for interaction, navy bands with inverted text */
-
 :root {
   --honey-light: #e9b949;
   --honey-tint: #f6ecd6;
@@ -686,7 +682,6 @@ a:hover {
   background: var(--honey-tint);
 }
 
-/* The hive drawings use multiply, so they take on the colour of the tile behind them */
 .hive-list a {
   transition: background-color 0.15s;
 }
@@ -719,7 +714,7 @@ a:hover {
   color: var(--honey-light);
 }
 
-/* Back button: honey dashes, flashes honey on hover */
+/* Back button */
 .back {
   border: none;
   transition: background-color 0.15s;
